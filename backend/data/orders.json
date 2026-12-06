@@ -1,0 +1,104 @@
+[
+    {
+        "number": "LS-MX48UXDN",
+        "createdAt": "2026-12-01T05:16:11.771Z",
+        "status": "Placed",
+        "lines": [
+            {
+                "id": "l-sofa",
+                "title": "L Sofa",
+                "image": "/images/products/l-sofa-0.webp",
+                "price": 60000,
+                "qty": 1
+            }
+        ],
+        "subtotal": 60000,
+        "discount": 6000,
+        "promoCode": "SOFATEST",
+        "total": 54000,
+        "customer": {
+            "name": "Ajay Khanal",
+            "email": "khanalajay9848@gmail.com",
+            "phone": "9869510304",
+            "address": "Koteshwor",
+            "city": "Kathmandu",
+            "payment": "Cash on Delivery"
+        }
+    },
+    {
+        "number": "LS-MX421SG5",
+        "createdAt": "2026-12-01T02:05:34.661Z",
+        "status": "Cancelled",
+        "lines": [
+            {
+                "id": "wooden-daraj-with-dressing",
+                "title": "Wooden Daraj with Dressing",
+                "image": "/images/products/wooden-daraj-with-dressing-0.webp",
+                "price": 48000,
+                "qty": 1
+            }
+        ],
+        "total": 48000,
+        "customer": {
+            "name": "Ajay Khanal",
+            "email": "khanalajay9848@gmail.com",
+            "phone": "+9779869510304",
+            "address": "Koteshwor",
+            "city": "Kathmandu",
+            "payment": "Bank Transfer"
+        }
+    },
+    {
+        "number": "LS-MX3HE9SX",
+        "createdAt": "2026-11-30T16:27:25.089Z",
+        "status": "Delivered",
+        "lines": [
+            {
+                "id": "elegant-hydraulic-storage-double-bed",
+                "title": "Elegant Hydraulic Storage Double Bed",
+                "image": "/images/products/elegant-hydraulic-storage-double-bed-0.webp",
+                "price": 70000,
+                "qty": 1
+            },
+            {
+                "id": "royal-marble-round-dining-table-4-seater-wooden-base-elegant-white-stone-top",
+                "title": "Royal Marble Round Dining Table – 4 Seater Wooden Base | Elegant White Stone Top",
+                "image": "/images/products/royal-marble-round-dining-table-4-seater-wooden-base-elegant-white-stone-top-0.webp",
+                "price": 110000,
+                "qty": 1
+            }
+        ],
+        "total": 180000,
+        "customer": {
+            "name": "Ajay Khanal",
+            "email": "khanalajay9848@gmail.com",
+            "phone": "+9779869510304",
+            "address": "Koteshwor",
+            "city": "Kathmandu",
+            "payment": "Cash on Delivery"
+        }
+    },
+    {
+        "number": "LS-MX3G52IB",
+        "createdAt": "2026-11-30T15:52:16.115Z",
+        "status": "Placed",
+        "lines": [
+            {
+                "id": "l-sofa",
+                "title": "L Sofa",
+                "image": "/images/products/l-sofa-0.webp",
+                "price": 60000,
+                "qty": 1
+            }
+        ],
+        "total": 60000,
+        "customer": {
+            "name": "Ajay Khanal",
+            "email": "khanalajay9848@gmail.com",
+            "phone": "+9779869510304",
+            "address": "Koteshwor",
+            "city": "Kathmandu",
+            "payment": "Cash on Delivery"
+        }
+    }
+]
