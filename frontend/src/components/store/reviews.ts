@@ -11,7 +11,7 @@ export type Review = {
 };
 export type NewReview = Omit<Review, "id" | "createdAt">;
 
-const KEY = "luxsofa-reviews";
+const KEY = "sofaone-reviews";
 
 function allReviews(): Review[] {
   if (typeof window === "undefined") return [];

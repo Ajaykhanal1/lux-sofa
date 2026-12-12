@@ -60,7 +60,7 @@ export function AdminForgotPassword() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-muted/40 px-4">
       <div className="w-full max-w-md rounded-md border border-border bg-background p-7">
-        <p className="font-display text-xl font-extrabold italic tracking-tight">Lux Sofa</p>
+        <p className="font-display text-xl font-extrabold italic tracking-tight">Sofa One</p>
         <p className="mt-4 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
           Admin panel
         </p>

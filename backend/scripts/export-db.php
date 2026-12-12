@@ -3,11 +3,11 @@
 /**
  * Bundles the live store data and product media into one shareable zip.
  *
- * Usage: php backend/scripts/export-db.php
- * Output: exports/sofa-shop-db-<timestamp>.zip
+ * Usage: composer export:db
+ * Output: backend/exports/sofa-shop-db-<timestamp>.zip
  */
 $root = dirname(__DIR__, 2);
-$outDir = $root.'/exports';
+$outDir = $root.'/backend/exports';
 
 if (! is_dir($outDir)) {
     mkdir($outDir, 0777, true);
@@ -15,11 +15,14 @@ if (! is_dir($outDir)) {
 
 $zipPath = $outDir.'/sofa-shop-db-'.date('Ymd-His').'.zip';
 
-$files = [
+$dataFiles = [
     'backend/data/admin.json' => 'payload/backend/data/admin.json',
     'backend/data/catalog.json' => 'payload/backend/data/catalog.json',
     'backend/data/cms.json' => 'payload/backend/data/cms.json',
     'backend/data/orders.json' => 'payload/backend/data/orders.json',
+];
+
+$files = [
     'frontend/src/data/products.ts' => 'payload/frontend/src/data/products.ts',
     'backend/scripts/restore.php' => 'restore.php',
 ];
@@ -29,9 +32,12 @@ $dirs = [
     'frontend/public/uploads' => 'payload/frontend/public/uploads',
 ];
 
-$sqlite = $root.'/backend/database/database.sqlite';
-if (is_file($sqlite) && filesize($sqlite) > 0) {
-    $files['backend/database/database.sqlite'] = 'payload/backend/database/database.sqlite';
+// The database is the source of truth, so the bundle is written from it - the JSON
+// files on disk are only a seed and can be stale.
+$documents = readDatabaseDocuments($root.'/backend/.env');
+
+if ($documents === []) {
+    $files += $dataFiles;
 }
 
 $zip = new ZipArchive;
@@ -75,7 +81,7 @@ foreach ($dirs as $source => $target) {
     }
 }
 
-$store = json_decode((string) file_get_contents($root.'/backend/data/admin.json'), true);
+$store = $documents['admin'] ?? json_decode((string) file_get_contents($root.'/backend/data/admin.json'), true);
 $counts = [
     'products' => count($store['products'] ?? []),
     'categories' => count($store['categories'] ?? []),
@@ -85,11 +91,101 @@ $counts = [
     'reviews' => count($store['reviews'] ?? []),
 ];
 
+if ($documents !== []) {
+    foreach (['admin' => 'admin.json', 'catalog' => 'catalog.json', 'orders' => 'orders.json', 'cms' => 'cms.json'] as $key => $file) {
+        if (! isset($documents[$key])) {
+            continue;
+        }
+
+        $target = 'payload/backend/data/'.$file;
+        $json = encodeJson($documents[$key])."\n";
+        $zip->addFromString($target, $json);
+        $added++;
+        $bytes += strlen($json);
+        echo "written from the database: {$target}\n";
+    }
+}
+
 $zip->addFromString('RESTORE.md', restoreReadme($counts, $added, $bytes));
 $zip->close();
 
 echo "\nBundle written: {$zipPath}\n";
 echo 'Files: '.$added.'  (raw '.round($bytes / 1048576, 1).' MB, zip '.round(filesize($zipPath) / 1048576, 1)." MB)\n";
+
+/**
+ * Read the store and CMS documents straight out of the configured MySQL database.
+ *
+ * @return array<string, array<mixed>>
+ */
+function readDatabaseDocuments(string $envFile): array
+{
+    if (! is_file($envFile)) {
+        return [];
+    }
+
+    $env = (string) file_get_contents($envFile);
+    $value = function (string $key, string $default = '') use ($env): string {
+        return preg_match('/^'.preg_quote($key, '/').'=(.*)$/m', $env, $matches) ? trim($matches[1]) : $default;
+    };
+
+    if ($value('DB_CONNECTION', 'sqlite') !== 'mysql') {
+        echo "The database is not MySQL - exporting the JSON files as they are.\n";
+
+        return [];
+    }
+
+    $host = $value('DB_HOST', '127.0.0.1');
+    $port = $value('DB_PORT', '3306');
+    $database = $value('DB_DATABASE');
+
+    try {
+        $pdo = new PDO(
+            "mysql:host={$host};port={$port};dbname={$database};charset=utf8mb4",
+            $value('DB_USERNAME'),
+            $value('DB_PASSWORD'),
+            [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION],
+        );
+    } catch (Throwable $e) {
+        echo 'Could not reach the database ('.$e->getMessage().") - exporting the JSON files as they are.\n";
+
+        return [];
+    }
+
+    $documents = [];
+
+    foreach ($pdo->query('select `key`, data from store_documents') as $row) {
+        $documents[$row['key']] = json_decode((string) $row['data'], true);
+    }
+
+    $cms = [];
+    foreach ($pdo->query('select `key`, draft, published, published_at, updated_at from cms_documents') as $row) {
+        $cms[$row['key']] = [
+            'draft' => json_decode((string) $row['draft'], true),
+            'published' => json_decode((string) $row['published'], true),
+            'publishedAt' => $row['published_at'],
+            'updatedAt' => $row['updated_at'],
+        ];
+    }
+
+    if ($cms !== []) {
+        $documents['cms'] = $cms;
+    }
+
+    echo 'Read '.count($documents)." documents from the database `{$database}`.\n";
+
+    return $documents;
+}
+
+/**
+ * @param  array<mixed>|string|int|float|bool|null  $value
+ */
+function encodeJson(array|string|int|float|bool|null $value): string
+{
+    return json_encode(
+        $value,
+        JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR,
+    );
+}
 
 function restoreReadme(array $counts, int $added, int $bytes): string
 {
@@ -99,7 +195,7 @@ function restoreReadme(array $counts, int $added, int $bytes): string
     }
 
     $readme = <<<'MD'
-    # Lux Sofa - store data export
+    # Sofa One - store data export
 
     Generated: {{NOW}}
 
@@ -119,7 +215,6 @@ function restoreReadme(array $counts, int $added, int $bytes): string
     | `payload/frontend/src/data/products.ts` | the storefront seed the Next.js site renders from |
     | `payload/frontend/public/images/` | product images (webp/png/jpg) |
     | `payload/frontend/public/uploads/` | media uploaded through the admin panel |
-    | `payload/backend/database/database.sqlite` | the SQLite database file (only added when it is not empty) |
     | `restore.php` | one-command restore script |
 
     | row | count |
@@ -141,10 +236,10 @@ function restoreReadme(array $counts, int $added, int $bytes): string
        dependencies if they are missing, runs the database migrations and imports
        the CMS documents.
 
-    3. Start everything from the project root:
+    3. Start everything from the `frontend/` folder:
 
        ```bash
-       npm run dev
+       cd frontend && npm run dev:all
        ```
 
     4. Open http://127.0.0.1:3000 (storefront) and http://127.0.0.1:3000/admin (admin panel).
@@ -155,13 +250,13 @@ function restoreReadme(array $counts, int $added, int $bytes): string
     - copy `payload/frontend/src/data/products.ts` -> `frontend/src/data/products.ts`
     - copy `payload/frontend/public/images` -> `frontend/public/images`
     - copy `payload/frontend/public/uploads` -> `frontend/public/uploads`
-    - `cd backend && composer install && cp .env.example .env && php artisan key:generate && touch database/database.sqlite && php artisan migrate`
-    - `cd .. && npm install && npm run dev`
+    - `cd backend && composer install && cp .env.example .env && php artisan key:generate && php artisan db:create && php artisan migrate && php artisan cms:import && php artisan store:import`
+    - `cd frontend && npm install && npm run dev:all`
 
     ## Admin access
 
     - Email: `admin@gmail.com` - Password: `admin@123`
-    - The admin API token is `luxsofa-admin-demo-token` (hardcoded in `frontend/src/lib/admin.ts`
+    - The admin API token is `sofaone-admin-demo-token` (hardcoded in `frontend/src/lib/admin.ts`
       and `backend/config/admin.php`). Set `ADMIN_TOKEN` in `backend/.env` and update
       `frontend/src/lib/admin.ts` if you change it.
 
@@ -174,11 +269,11 @@ function restoreReadme(array $counts, int $added, int $bytes): string
 
     ## Troubleshooting
 
-    - `could not find driver` / `no pdo_sqlite`: PHP has no SQLite driver. Enable it
-      (`extension=pdo_sqlite` in `php.ini`, restart PHP), or set in `backend/.env`
+    - `could not find driver`: PHP has no MySQL driver. Enable it
+      (`extension=pdo_mysql` in `php.ini`, restart PHP), or set in `backend/.env`
       `SESSION_DRIVER=file`, `CACHE_STORE=file`, `QUEUE_CONNECTION=sync` - the shop data
-      itself lives in `backend/data/*.json`, not in the database.
-    - Admin panel returns 401: the API token must match. It is `luxsofa-admin-demo-token`
+      itself lives in the MySQL database (`sofa_one`), not in the JSON files.
+    - Admin panel returns 401: the API token must match. It is `sofaone-admin-demo-token`
       in `frontend/src/lib/admin.ts` and `backend/config/admin.php` (`ADMIN_TOKEN`).
     - Products missing from the storefront: run `php artisan serve` so the API is up, then
       press "Sync catalog" in the admin panel to rewrite `frontend/src/data/products.ts`.

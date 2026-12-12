@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Shop as ShopClient, type ShopSearch } from "@/components/pages/Shop";
 
-export const metadata: Metadata = { title: "Shop Furniture — Lux Sofa Kathmandu" };
+export const metadata: Metadata = { title: "Shop Furniture — Sofa One Kathmandu" };
 
 type SearchParams = Record<string, string | string[] | undefined>;
 const first = (value: string | string[] | undefined) =>

@@ -87,7 +87,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
     <div className="flex h-full flex-col bg-brand text-brand-foreground">
       <div className="flex h-16 shrink-0 items-center justify-between border-b border-white/10 px-5">
         <Link href="/admin/dashboard" className="font-display text-lg font-extrabold italic">
-          Lux Sofa
+          Sofa One
           <span className="ml-0.5 inline-block size-2 rounded-full bg-sale align-super" />
           <span className="ml-2 align-middle text-[10px] font-semibold uppercase tracking-wider opacity-60">
             Admin

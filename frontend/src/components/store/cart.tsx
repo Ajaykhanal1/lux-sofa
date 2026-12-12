@@ -28,9 +28,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     try {
-      const raw = window.localStorage.getItem("luxsofa-cart");
+      const raw = window.localStorage.getItem("sofaone-cart");
       if (raw) setLines(JSON.parse(raw) as Line[]);
-      const w = window.localStorage.getItem("luxsofa-wish");
+      const w = window.localStorage.getItem("sofaone-wish");
       if (w) setWishlist(JSON.parse(w) as string[]);
     } catch {
       /* ignore */
@@ -39,8 +39,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, []);
   useEffect(() => {
     if (!ready) return;
-    window.localStorage.setItem("luxsofa-cart", JSON.stringify(lines));
-    window.localStorage.setItem("luxsofa-wish", JSON.stringify(wishlist));
+    window.localStorage.setItem("sofaone-cart", JSON.stringify(lines));
+    window.localStorage.setItem("sofaone-wish", JSON.stringify(wishlist));
   }, [lines, wishlist, ready]);
 
   const requireUser = () => {
@@ -111,7 +111,7 @@ export function useCart() {
 // shortcut: fixed NPR/USD peg for the demo, use a live rate before production
 export const money = (n: number) => {
   const currency =
-    typeof window === "undefined" ? null : window.localStorage.getItem("luxsofa-currency");
+    typeof window === "undefined" ? null : window.localStorage.getItem("sofaone-currency");
   if (currency === "USD") {
     return `$ ${(n / 133).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   }

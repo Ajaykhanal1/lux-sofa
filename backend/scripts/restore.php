@@ -84,19 +84,27 @@ if (! preg_match('/^APP_KEY=.+$/m', $env)) {
     $run($php.' artisan key:generate --force', $root.'/backend');
 }
 
-if ($hasSqlite) {
-    touch($root.'/backend/database/database.sqlite');
+$connection = preg_match('/^DB_CONNECTION=(.+)$/m', $env, $matches) ? trim($matches[1]) : 'sqlite';
+
+if ($connection === 'sqlite' && ! $hasSqlite) {
+    echo "\nPHP has no pdo_sqlite driver - skipping artisan migrate and the imports.\n";
+    echo "Install it (Windows: enable extension=pdo_sqlite in php.ini) and re-run this script.\n";
+} else {
+    if ($connection === 'sqlite') {
+        touch($root.'/backend/database/database.sqlite');
+    } else {
+        $run($php.' artisan db:create --no-interaction', $root.'/backend');
+    }
+
     $run($php.' artisan migrate --force --no-interaction', $root.'/backend');
     $run($php.' artisan cms:import', $root.'/backend');
-} else {
-    echo "\nPHP has no pdo_sqlite driver - skipping artisan migrate and the CMS import.\n";
-    echo "Install it (Windows: enable extension=pdo_sqlite in php.ini) and re-run this script.\n";
+    $run($php.' artisan store:import', $root.'/backend');
 }
 
-if (! is_dir($root.'/node_modules')) {
+if (! is_dir($root.'/frontend/node_modules')) {
     echo "\nInstalling frontend dependencies...\n";
-    $run('npm install', $root);
+    $run('npm install', $root.'/frontend');
 }
 
-echo "\nDone. Start the app from the project root with:  npm run dev\n";
+echo "\nDone. Start the app with:  cd frontend && npm run dev:all\n";
 echo "Backend: http://127.0.0.1:8000   Frontend: http://127.0.0.1:3000\n";

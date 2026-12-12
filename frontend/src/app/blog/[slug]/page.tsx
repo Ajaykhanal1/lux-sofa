@@ -5,7 +5,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  return { title: `${decodeURIComponent(slug).replaceAll("-", " ")} — Lux Sofa Blog` };
+  return { title: `${decodeURIComponent(slug).replaceAll("-", " ")} — Sofa One Blog` };
 }
 
 export default async function BlogPostPage({ params }: Props) {

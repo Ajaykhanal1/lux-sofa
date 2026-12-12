@@ -73,6 +73,7 @@ const sectionTypes = [
   "bestsellers",
   "newarrivals",
   "featured",
+  "category",
   "promos",
   "testimonials",
 ];
@@ -90,7 +91,9 @@ const defaultSection = (type: string, position: number): Section => ({
       ? { autoplay: true, interval: 6000, slides: [] }
       : type === "categories" || type === "services" || type === "promos"
         ? { items: [] }
-        : { mode: "auto", productIds: [], limit: 8 },
+        : type === "category"
+          ? { mode: "auto", category: "", limit: 8 }
+          : { mode: "auto", productIds: [], limit: 8 },
 });
 
 const input =

@@ -5,7 +5,6 @@
  *
  * Usage: from the project root -> php backend/scripts/setup.php
  */
-
 $root = dirname(__DIR__, 2);
 
 if (! is_dir($root.'/backend') || ! is_dir($root.'/frontend')) {
@@ -33,7 +32,7 @@ $run = function (string $command, string $cwd): int {
 $php = DIRECTORY_SEPARATOR === '\\' ? '"'.PHP_BINARY.'"' : escapeshellarg(PHP_BINARY);
 $backend = $root.'/backend';
 
-echo "Setting up Lux Sofa in {$root}\n\n";
+echo "Setting up Sofa One in {$root}\n\n";
 
 echo "-- backend dependencies\n";
 $run('composer install --no-interaction --no-progress', $backend);
@@ -50,27 +49,34 @@ if (! preg_match('/^APP_KEY=.+$/m', $env)) {
 }
 
 echo "\n-- database\n";
-@mkdir($backend.'/database', 0777, true);
-if (! is_file($backend.'/database/database.sqlite')) {
-    touch($backend.'/database/database.sqlite');
-    echo "Created backend/database/database.sqlite\n";
+$connection = preg_match('/^DB_CONNECTION=(.+)$/m', $env, $matches) ? trim($matches[1]) : 'sqlite';
+
+if ($connection === 'sqlite') {
+    @mkdir($backend.'/database', 0777, true);
+
+    if (! is_file($backend.'/database/database.sqlite')) {
+        touch($backend.'/database/database.sqlite');
+        echo "Created backend/database/database.sqlite\n";
+    }
 }
 
-if (in_array('sqlite', PDO::getAvailableDrivers(), true)) {
-    $run($php.' artisan migrate --force --no-interaction', $backend);
-    $run($php.' artisan cms:import', $backend);
-} else {
+if ($connection === 'sqlite' && ! in_array('sqlite', PDO::getAvailableDrivers(), true)) {
     echo "PHP has no pdo_sqlite driver - skipping migrations.\n";
     echo "The shop still works: sessions/cache run on files and the content lives in backend/data/*.json.\n";
     echo "To enable the database, enable extension=pdo_sqlite in php.ini and re-run this script.\n";
+} else {
+    $run($php.' artisan db:create --no-interaction', $backend);
+    $run($php.' artisan migrate --force --no-interaction', $backend);
+    $run($php.' artisan cms:import', $backend);
+    $run($php.' artisan store:import', $backend);
 }
 
 echo "\n-- frontend dependencies\n";
-if (! is_dir($root.'/node_modules')) {
-    $run('npm install', $root);
+if (! is_dir($root.'/frontend/node_modules')) {
+    $run('npm install', $root.'/frontend');
 } else {
     echo "node_modules already present - skipped.\n";
 }
 
-echo "\nSetup complete. Start the app from the project root with:  npm run dev\n";
+echo "\nSetup complete. Start the app with:  cd frontend && npm run dev:all\n";
 echo "Storefront: http://127.0.0.1:3000    Admin: http://127.0.0.1:3000/admin\n";

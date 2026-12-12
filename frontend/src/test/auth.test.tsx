@@ -26,7 +26,7 @@ describe("AuthProvider", () => {
     fireEvent.click(screen.getByText("in"));
     expect(screen.getByText("ram@example.com")).toBeInTheDocument();
     await waitFor(() =>
-      expect(JSON.parse(window.localStorage.getItem("luxsofa-user") || "null")).toEqual({
+      expect(JSON.parse(window.localStorage.getItem("sofaone-user") || "null")).toEqual({
         name: "Ram",
         email: "ram@example.com",
       }),
@@ -34,6 +34,6 @@ describe("AuthProvider", () => {
 
     fireEvent.click(screen.getByText("out"));
     expect(screen.getByText("guest")).toBeInTheDocument();
-    await waitFor(() => expect(window.localStorage.getItem("luxsofa-user")).toBeNull());
+    await waitFor(() => expect(window.localStorage.getItem("sofaone-user")).toBeNull());
   });
 });

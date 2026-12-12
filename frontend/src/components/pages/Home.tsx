@@ -9,10 +9,6 @@ import { HomeSkeleton } from "@/components/store/HomeSkeleton";
 export function Home() {
   const [search, setSearch] = useState<SearchState>({ query: "", category: "" });
   const { config, loading, error, refresh } = useStoreConfig();
-  const pick = (category: string) => {
-    setSearch({ query: "", category });
-    document.getElementById("best-sellers")?.scrollIntoView({ behavior: "smooth" });
-  };
   const sections = config
     ? [...config.homepageSections]
         .filter((section) => section.enabled !== false)
@@ -32,7 +28,6 @@ export function Home() {
                 key={section.id}
                 section={section}
                 search={search}
-                onPick={pick}
                 onClear={() => setSearch({ query: "", category: "" })}
               />
             ))}

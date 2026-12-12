@@ -1,20 +1,17 @@
 import { useEffect, useState } from "react";
 import {
-  ChevronDown,
   Gift,
   Heart,
-  Mail,
   Menu,
-  Phone,
   Search,
   ShoppingCart,
   Truck,
   User,
   Package,
   BadgeCheck,
-  Globe,
   X,
 } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import {
   DropdownMenu,
@@ -25,7 +22,6 @@ import {
 import { shopCategories as staticCategories, site } from "@/data/products";
 import { useAuth } from "./auth";
 import { useCart } from "./cart";
-import { Countdown } from "./Countdown";
 import { useStoreConfig } from "./StoreConfig";
 
 const iconMap = {
@@ -128,6 +124,21 @@ export function Header({
   );
   const utilityLinks = navigation?.utility?.length ? navigation.utility : staticUtilityLinks;
   const categories = config?.categories?.length ? config.categories : staticCategories;
+  const pathname = usePathname();
+  // Same set as the Sofa One secondary header: Home, Shop, each category, company pages.
+  const departmentLinks = [
+    { label: "Home", href: "/" },
+    { label: "Shop", href: "/shop" },
+    ...categories.map((c) => ({
+      label: c.name,
+      href: `/shop?category=${encodeURIComponent(c.name)}`,
+    })),
+    { label: "About", href: "/about" },
+    { label: "Our Journal", href: "/blog" },
+    { label: "Contact Us", href: "/contact" },
+  ];
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : !href.includes("?") && pathname === href;
   const announcements = navigation?.announcements?.length
     ? navigation.announcements.map((item) => ({
         icon: iconMap[item.icon as keyof typeof iconMap] ?? Gift,
@@ -135,18 +146,13 @@ export function Header({
         href: item.href ?? "/shop",
       }))
     : staticAnnouncements;
-  const contactEmail = config?.footer?.contact?.email || site.email;
-  const contactPhone = config?.footer?.contact?.phone || site.phone;
-  const contactPhoneHref = site.phoneHref || `tel:${contactPhone.replace(/\s+/g, "")}`;
-  const promoStrip = navigation?.promoStrip;
-  const showPromoStrip = promoStrip?.enabled !== false && (promoStrip?.text || !navigation);
 
   useEffect(() => {
-    setCurrency(window.localStorage.getItem("luxsofa-currency") === "USD" ? "USD" : "NPR");
+    setCurrency(window.localStorage.getItem("sofaone-currency") === "USD" ? "USD" : "NPR");
   }, []);
 
   const chooseCurrency = (next: "NPR" | "USD") => {
-    window.localStorage.setItem("luxsofa-currency", next);
+    window.localStorage.setItem("sofaone-currency", next);
     setCurrency(next);
     window.location.reload();
   };
@@ -291,93 +297,36 @@ export function Header({
             </div>
           </div>
           <div className="pb-3 md:hidden">{searchForm}</div>
+        </div>
 
-          <nav
-            className="hidden flex-wrap justify-center gap-x-5 gap-y-2 pb-3 lg:flex"
-            aria-label="Main"
-          >
-            {nav.map((n, i) =>
-              n.items?.length ? (
-                <DropdownMenu key={n.label}>
-                  <DropdownMenuTrigger
-                    className={`inline-flex items-center gap-1 text-[13px] font-semibold transition-colors hover:text-brand ${i === 0 ? "text-brand underline underline-offset-4" : "text-foreground"}`}
-                  >
-                    {n.label} <ChevronDown className="size-3.5" />
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent>
-                    {n.items.map((it) => (
-                      <DropdownMenuItem
-                        key={it.label}
-                        onSelect={() => (window.location.href = it.href)}
-                      >
-                        {it.label}
-                      </DropdownMenuItem>
-                    ))}
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              ) : (
+        <nav className="hidden border-t border-border lg:block" aria-label="Main">
+          <div className="mx-auto flex max-w-[1280px] items-center gap-5 px-4 py-2 lg:px-6">
+            <div className="flex min-w-0 flex-1 items-center gap-5 overflow-x-auto [scrollbar-width:none]">
+              {departmentLinks.map((item) => (
                 <a
-                  key={n.label}
-                  href={n.href || "/shop"}
-                  className="text-[13px] font-semibold text-foreground transition-colors hover:text-brand"
+                  key={item.label}
+                  href={item.href}
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className={`whitespace-nowrap text-[15px] font-medium transition-colors ${
+                    isActive(item.href) ? "text-brand" : "text-foreground hover:text-brand"
+                  }`}
                 >
-                  {n.label}
+                  {item.label}
                 </a>
-              ),
-            )}
-          </nav>
-        </div>
-      </div>
-
-      {/* Utility row */}
-      <div className="hidden border-b border-border bg-background md:block">
-        <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-4 py-2 text-[11px] text-muted-foreground lg:px-6">
-          <div className="flex gap-4">
-            {utilityLinks.map((l) => (
-              <a key={l.label} href={l.href} className="transition-colors hover:text-brand">
-                {l.label}
+              ))}
+            </div>
+            <div className="flex shrink-0 items-center gap-3 border-l border-border pl-5 text-[15px] font-medium">
+              <span className="text-brand">Call us</span>
+              <a
+                href={site.phoneHref}
+                className="whitespace-nowrap text-foreground hover:text-brand"
+              >
+                {site.phone}
               </a>
-            ))}
+            </div>
           </div>
-          <div className="flex items-center gap-5">
-            <a href={`mailto:${contactEmail}`} className="flex items-center gap-1 hover:text-brand">
-              <Mail className="size-3.5" /> {contactEmail}
-            </a>
-            <a href={contactPhoneHref} className="flex items-center gap-1 hover:text-brand">
-              <Phone className="size-3.5" /> {contactPhone}
-            </a>
-            <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center gap-1 transition-colors hover:text-brand">
-                <Globe className="size-3.5" /> English / {currency}
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                {(["NPR", "USD"] as const).map((value) => (
-                  <DropdownMenuItem key={value} onSelect={() => chooseCurrency(value)}>
-                    English / {value}
-                    {currency === value ? " ✓" : ""}
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-        </div>
+        </nav>
       </div>
-
-      {/* Flash strip */}
-      {showPromoStrip && (
-        <div className="bg-background">
-          <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-center gap-x-3 gap-y-1.5 px-4 py-2.5 text-center text-xs font-medium text-foreground">
-            <span>{promoStrip?.text || "Sofa Week: handcrafted sets — up to 30% off"}</span>
-            <Countdown size="sm" hours={promoStrip?.countdownHours ?? 60} />
-            <a
-              href={promoStrip?.link || "/shop?collection=sale-offers"}
-              className="font-semibold text-brand underline underline-offset-2 hover:opacity-80"
-            >
-              {promoStrip?.linkText || "Shop Now"}
-            </a>
-          </div>
-        </div>
-      )}
 
       <Sheet open={menu} onOpenChange={setMenu}>
         <SheetContent side="left" className="w-[min(20rem,calc(100vw-1rem))] overflow-y-auto">

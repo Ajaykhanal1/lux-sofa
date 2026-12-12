@@ -23,11 +23,11 @@ export type Order = {
   customer: Customer;
 };
 
-const KEY = "luxsofa-orders";
+const KEY = "sofaone-orders";
 
 export function createOrder(lines: { product: Product; qty: number }[], customer: Customer): Order {
   return {
-    number: `LS-${Date.now().toString(36).toUpperCase()}`,
+    number: `SO-${Date.now().toString(36).toUpperCase()}`,
     createdAt: new Date().toISOString(),
     status: "Placed",
     lines: lines.map(({ product, qty }) => ({

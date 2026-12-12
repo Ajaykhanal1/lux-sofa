@@ -10,7 +10,7 @@ type Ctx = {
 };
 
 const AuthCtx = createContext<Ctx | null>(null);
-const KEY = "luxsofa-user";
+const KEY = "sofaone-user";
 
 // shortcut: local-only account, move to a real API session when checkout auth lands
 export function AuthProvider({ children }: { children: ReactNode }) {

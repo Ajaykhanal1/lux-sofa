@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ChevronLeft,
   ChevronRight,
@@ -8,7 +8,7 @@ import {
   RotateCcw,
   CreditCard,
   PackageCheck,
-  Eye,
+  ShoppingCart,
 } from "lucide-react";
 import {
   collections as staticCollections,
@@ -26,7 +26,6 @@ import { HotDealsSkeleton } from "./HomeSkeleton";
 
 const container = "mx-auto max-w-[1280px] px-4 lg:px-6";
 
-type CategoryItem = { name: string; image: string; slug?: string; count?: number };
 type ServiceItem = { icon?: string; title: string; description?: string };
 type PromoItem = {
   image: string;
@@ -169,61 +168,6 @@ export function CampaignStrip() {
   );
 }
 
-export function Categories({
-  onPick,
-  items,
-}: {
-  onPick: (c: string) => void;
-  items: CategoryItem[];
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  if (!items.length) return null;
-  const list = items;
-  const scroll = (d: number) => ref.current?.scrollBy({ left: d * 300, behavior: "smooth" });
-  const arrow =
-    "absolute top-1/2 z-10 hidden size-8 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background shadow-card transition hover:text-brand sm:flex xl:hidden";
-  return (
-    <section className={`${container} relative py-3`} aria-label="Categories">
-      <button
-        className={`${arrow} left-1`}
-        onClick={() => scroll(-1)}
-        aria-label="Previous categories"
-      >
-        <ChevronLeft className="size-4" />
-      </button>
-      <div
-        ref={ref}
-        className="no-scrollbar flex snap-x gap-2 overflow-x-auto xl:grid xl:grid-cols-12"
-      >
-        {list.map((c) => (
-          <button
-            key={c.name}
-            onClick={() => onPick(c.name)}
-            className="group w-24 shrink-0 snap-start rounded-md border border-border bg-background p-2 text-center transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-card sm:w-28 xl:w-auto"
-          >
-            <span className="block aspect-square overflow-hidden rounded-sm bg-tile">
-              <img
-                src={c.image}
-                alt=""
-                loading="lazy"
-                width={512}
-                height={512}
-                className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
-              />
-            </span>
-            <span className="mt-2 block truncate text-[11px] font-semibold text-foreground">
-              {c.name}
-            </span>
-          </button>
-        ))}
-      </div>
-      <button className={`${arrow} right-1`} onClick={() => scroll(1)} aria-label="Next categories">
-        <ChevronRight className="size-4" />
-      </button>
-    </section>
-  );
-}
-
 function ShopLink({ children }: { children: string }) {
   return (
     <a
@@ -336,14 +280,33 @@ function HeroCarousel({ section }: { section?: HomeSection }) {
   );
 }
 
+const heroSlides = [
+  { src: site.hero.main, alt: "Handcrafted luxury sofa set in a modern living room" },
+  { src: "/images/home/hero-2.webp", alt: "Handcrafted bedroom furniture" },
+  { src: "/images/home/hero-3.webp", alt: "Dining and living room furniture" },
+];
+
 function StaticHero() {
+  const [slide, setSlide] = useState(0);
+  const current = heroSlides[slide % heroSlides.length];
+  const go = (dir: number) =>
+    setSlide((value) => (value + dir + heroSlides.length) % heroSlides.length);
+
+  useEffect(() => {
+    const timer = window.setInterval(
+      () => setSlide((value) => (value + 1) % heroSlides.length),
+      3000,
+    );
+    return () => window.clearInterval(timer);
+  }, []);
+
   return (
     <section className={`${container} py-3`}>
       <div className="grid gap-2 md:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr] lg:grid-rows-2">
         <div className="relative overflow-hidden rounded-md bg-hero-dark md:col-span-3 lg:col-span-1 lg:row-span-2">
           <img
-            src={site.hero.main}
-            alt="Handcrafted luxury sofa set in a modern living room"
+            src={current.src}
+            alt={current.alt}
             width={1280}
             height={896}
             fetchPriority="high"
@@ -363,6 +326,22 @@ function StaticHero() {
               Explore Sofa Sets
             </a>
           </div>
+          <button
+            type="button"
+            onClick={() => go(-1)}
+            aria-label="Previous image"
+            className="absolute top-1/2 left-3 z-10 flex size-8 -translate-y-1/2 items-center justify-center rounded-full bg-background/80 text-foreground shadow-card transition hover:bg-background"
+          >
+            <ChevronLeft className="size-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => go(1)}
+            aria-label="Next image"
+            className="absolute top-1/2 right-3 z-10 flex size-8 -translate-y-1/2 items-center justify-center rounded-full bg-background/80 text-foreground shadow-card transition hover:bg-background"
+          >
+            <ChevronRight className="size-4" />
+          </button>
         </div>
         <div className="flex flex-col rounded-md bg-sky p-5">
           <p className="text-[10px] font-medium text-muted-foreground">L Shape & Corner</p>
@@ -462,17 +441,10 @@ export function Services({ items }: { items: ServiceItem[] }) {
   );
 }
 
-const badgeTone = {
-  brand: "bg-foreground text-background",
-  sale: "bg-sale text-sale-foreground",
-  sky: "bg-brand text-brand-foreground",
-};
-
 export function ProductCard({ p }: { p: Product }) {
   const { add, wishlist, toggleWish } = useCart();
   const { config } = useStoreConfig();
   const wished = wishlist.includes(p.id);
-  const off = p.compareAt ? Math.round((1 - p.price / p.compareAt) * 100) : 0;
   const configuredBadge = p.badge
     ? config?.badges?.find((badge) => badge.label === p.badge?.label)
     : undefined;
@@ -481,12 +453,10 @@ export function ProductCard({ p }: { p: Product }) {
     (!config?.badges?.length || (configuredBadge?.enabled !== false && !!configuredBadge));
   const badge = configuredBadge ?? p.badge;
   return (
-    <article className="group flex flex-col">
-      <div className="relative overflow-hidden rounded-md bg-tile">
+    <article className="group flex min-w-0 flex-col border border-border bg-background p-2.5 pb-4 transition duration-300 hover:-translate-y-1 hover:shadow-[0_14px_35px_rgba(40,35,28,.09)]">
+      <div className="relative aspect-[4/4.5] overflow-hidden bg-tile">
         {showBadge && badge && (
-          <span
-            className={`absolute top-2 left-2 z-10 rounded-sm px-1.5 py-0.5 text-[10px] font-bold ${badgeTone[badge.tone as keyof typeof badgeTone] ?? badgeTone.brand}`}
-          >
+          <span className="absolute top-2.5 left-2.5 z-10 bg-background px-2 py-1.5 text-[9px] font-bold uppercase tracking-[0.08em] text-foreground">
             {badge.label}
           </span>
         )}
@@ -494,56 +464,66 @@ export function ProductCard({ p }: { p: Product }) {
           onClick={() => toggleWish(p.id)}
           aria-label={wished ? "Remove from wishlist" : "Add to wishlist"}
           aria-pressed={wished}
-          className="absolute top-2 right-2 z-10 flex size-10 items-center justify-center rounded-full bg-background shadow-card transition hover:text-sale"
+          className="absolute top-2.5 right-2.5 z-10 grid size-[34px] place-items-center rounded-full bg-background text-[#34312c] transition hover:text-sale aria-pressed:text-sale"
         >
           <Heart className={`size-4 ${wished ? "fill-sale text-sale" : ""}`} />
         </button>
-        <a href={`/products/${p.id}`} aria-label={`View ${p.title}`}>
+        <a href={`/products/${p.id}`} aria-label={`View ${p.title}`} className="block size-full">
           <img
             src={p.image}
             alt={p.title}
             loading="lazy"
             width={512}
             height={512}
-            className="aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
           />
         </a>
-      </div>
-      <p className="mt-3 text-[10px] uppercase tracking-wide text-muted-foreground">{p.vendor}</p>
-      <h3 className="mt-0.5 line-clamp-2 min-h-8 text-xs font-semibold leading-4 text-foreground">
-        {p.title}
-      </h3>
-      <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-        <span className={`text-sm font-bold ${p.compareAt ? "text-sale" : "text-foreground"}`}>
-          {money(p.price)}
-        </span>
-        {p.compareAt && (
-          <>
-            <s className="text-[11px] text-muted-foreground">{money(p.compareAt)}</s>
-            <span className="rounded-sm bg-sale/10 px-1 text-[10px] font-bold text-sale">
-              -{off}%
-            </span>
-          </>
-        )}
-      </div>
-      <p className="mt-2 flex items-center gap-1.5 text-[10px] text-muted-foreground">
-        <span className={`size-1.5 rounded-full ${p.stock < 10 ? "bg-sale" : "bg-success"}`} />{" "}
-        {p.stock < 10 ? `Only ${p.stock} left` : "In stock"}
-      </p>
-      <div className="mt-3 flex gap-1.5">
-        <button
-          onClick={() => add(p)}
-          className="h-10 flex-1 rounded-sm border border-foreground bg-background text-[11px] font-semibold text-foreground transition hover:bg-foreground hover:text-background"
-        >
-          Add to cart
-        </button>
         <a
           href={`/products/${p.id}`}
-          aria-label={`View ${p.title}`}
-          className="flex size-10 items-center justify-center rounded-sm border border-border transition hover:border-brand hover:text-brand"
+          className="absolute inset-x-2.5 bottom-2.5 z-10 flex h-[39px] translate-y-2 items-center justify-center bg-background/95 text-[10px] font-bold uppercase tracking-[0.1em] text-foreground opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100 focus:translate-y-0 focus:opacity-100"
         >
-          <Eye className="size-3.5" />
+          Quick view
         </a>
+      </div>
+      <div className="px-1 pt-3.5">
+        <div className="flex items-center justify-between gap-2 text-[9px] uppercase tracking-[0.12em] text-muted-foreground">
+          <span className="truncate">
+            {p.category} · {p.vendor}
+          </span>
+          {typeof p.rating === "number" && (
+            <span className="shrink-0 text-[10px] tracking-normal text-brand">
+              ★ {p.rating.toFixed(1)}
+            </span>
+          )}
+        </div>
+        <h3 className="mt-2 mb-2.5 line-clamp-2 min-h-10 font-display text-[15px] leading-tight text-foreground">
+          <a href={`/products/${p.id}`}>{p.title}</a>
+        </h3>
+        <div className="flex items-center justify-between gap-2">
+          <div className={`text-[13px] font-bold ${p.compareAt ? "text-sale" : "text-foreground"}`}>
+            {money(p.price)}
+            {p.compareAt && (
+              <span className="ml-1.5 text-[10px] font-normal text-muted-foreground line-through">
+                {money(p.compareAt)}
+              </span>
+            )}
+          </div>
+          <button
+            onClick={() => add(p)}
+            aria-label={`Add ${p.title} to cart`}
+            className="grid size-9 shrink-0 place-items-center border border-border bg-background text-foreground transition hover:border-foreground hover:bg-foreground hover:text-background"
+          >
+            <ShoppingCart className="size-3.5" />
+          </button>
+        </div>
+        <p className="mt-2.5 flex items-center gap-1.5 text-[10px] text-muted-foreground">
+          <span
+            className={`size-1.5 shrink-0 rounded-full ${p.stock < 10 ? "bg-sale" : "bg-success"}`}
+          />
+          <span className="truncate">
+            {p.stock < 10 ? `Only ${p.stock} left` : "In stock"} · Free delivery
+          </span>
+        </p>
       </div>
     </article>
   );
@@ -551,7 +531,7 @@ export function ProductCard({ p }: { p: Product }) {
 
 function ProductGrid({ list }: { list: Product[] }) {
   return (
-    <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+    <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
       {list.map((p) => (
         <ProductCard key={p.id} p={p} />
       ))}
@@ -565,22 +545,20 @@ export function ProductCollection({ section }: { section: HomeSection }) {
   const productIds = configList<string>(section, "productIds");
   const limit = Number(configValue(section, "limit", 12)) || 12;
   const mode = configValue<string>(section, "mode", "auto");
+  const category = configValue<string>(section, "category", "");
   const filtered =
     mode === "manual" && productIds.length
       ? allProducts.filter((product) => productIds.includes(product.id))
       : section.type === "featured"
         ? allProducts.filter((product) => product.featured)
         : allProducts;
-  const list = filtered.slice(0, limit);
+  const list = (
+    category ? filtered.filter((product) => product.category === category) : filtered
+  ).slice(0, limit);
   if (!list.length) return null;
   return (
     <section id={section.id} className={`${container} scroll-mt-4 py-8`} aria-label={section.title}>
       <div className="mb-5">
-        {section.subtitle && (
-          <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-            {section.subtitle}
-          </p>
-        )}
         <h2 className="font-display text-xl font-bold text-foreground sm:text-2xl">
           {section.title}
         </h2>
@@ -665,9 +643,6 @@ export function FlashSale({
     <section id={section?.id || "flash-sale"} className={`${container} scroll-mt-4 py-8`}>
       <div className="mb-5 flex items-end justify-between gap-3">
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-            {section?.subtitle || "Limited time offers"}
-          </p>
           <h2 className="font-display text-xl font-bold text-foreground sm:text-2xl">
             {section?.title || "Flash Sale"}
           </h2>
@@ -721,7 +696,7 @@ export function BestSellers({
   // four rows of cards at the current breakpoint
   useEffect(() => {
     const fit = () => {
-      const cols = innerWidth >= 1024 ? 6 : innerWidth >= 768 ? 4 : innerWidth >= 640 ? 3 : 2;
+      const cols = innerWidth >= 1024 ? 5 : innerWidth >= 768 ? 4 : innerWidth >= 640 ? 3 : 2;
       setPerPage(cols * 4);
     };
     fit();
@@ -758,9 +733,6 @@ export function BestSellers({
     >
       <div className="mb-5 grid grid-cols-1 items-end gap-3 sm:flex sm:justify-between">
         <div className="min-w-0">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-            {section?.subtitle || "Our top picks"}
-          </p>
           <h2 className="font-display text-xl font-bold text-foreground sm:text-2xl">
             {filtered ? "Search Results" : section?.title || "Best Sellers"}
           </h2>
@@ -850,12 +822,12 @@ export function Promos({ section }: { section?: HomeSection }) {
     >
       {section?.title && (
         <div className="mb-4">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-            {section.subtitle || "Offers"}
-          </p>
           <h2 className="font-display text-xl font-bold text-foreground sm:text-2xl">
             {section.title}
           </h2>
+          {section.description && (
+            <p className="mt-1 text-xs text-muted-foreground">{section.description}</p>
+          )}
         </div>
       )}
       <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-5">
@@ -891,12 +863,10 @@ export function Promos({ section }: { section?: HomeSection }) {
 export function SectionRenderer({
   section,
   search,
-  onPick,
   onClear,
 }: {
   section: HomeSection;
   search: SearchState;
-  onPick: (category: string) => void;
   onClear: () => void;
 }) {
   const { config } = useStoreConfig();
@@ -905,36 +875,21 @@ export function SectionRenderer({
   switch (section.type) {
     case "hero":
       return <Hero />;
-    case "categories": {
-      const items = config?.categories?.length
-        ? config.categories
-        : configList<CategoryItem>(section, "items");
-      return <Categories onPick={onPick} items={items} />;
-    }
     case "services": {
       const items = configList<ServiceItem>(section, "items");
       return <Services items={items} />;
     }
     case "deals":
-      return (
-        <>
-          <FlashSale
-            section={{
-              ...section,
-              id: `${section.id}-flash-sale`,
-              title: "Flash Sale",
-              subtitle: "Limited time offers",
-              config: { ...section.config, showCountdown: true },
-            }}
-            adminSelection
-          />
-          <FlashSale section={section} />
-        </>
+      return configValue<boolean>(section, "flashSale", false) ? (
+        <FlashSale section={section} adminSelection />
+      ) : (
+        <FlashSale section={section} />
       );
     case "bestsellers":
       return <BestSellers search={search} onClear={onClear} section={section} />;
     case "newarrivals":
     case "featured":
+    case "category":
       return <ProductCollection section={section} />;
     case "promos":
       return <Promos section={section} />;
@@ -947,9 +902,6 @@ export function SectionRenderer({
       return (
         <section id={section.id} className={`${container} py-8`}>
           <div className="mb-5">
-            <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-              {section.subtitle}
-            </p>
             <h2 className="font-display text-xl font-bold text-foreground sm:text-2xl">
               {section.title}
             </h2>

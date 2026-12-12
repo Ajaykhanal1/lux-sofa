@@ -4,7 +4,7 @@ import { StoreProviders } from "@/components/store/StoreProviders";
 import "@/styles.css";
 
 export const metadata: Metadata = {
-  title: "Lux Sofa Kathmandu — Sofas, Beds & Wardrobes",
+  title: "Sofa One Kathmandu — Sofas, Beds & Wardrobes",
   description: "Shop handcrafted sofas, beds, wardrobes and dining furniture in Kathmandu.",
 };
 

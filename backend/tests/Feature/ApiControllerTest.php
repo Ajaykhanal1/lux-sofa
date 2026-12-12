@@ -15,7 +15,7 @@ class ApiControllerTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->storePath = sys_get_temp_dir().'/luxsofa-test-'.uniqid();
+        $this->storePath = sys_get_temp_dir().'/sofaone-test-'.uniqid();
         mkdir($this->storePath);
         $this->uploadsPath = $this->storePath.'/uploads';
         config(['store.data_path' => $this->storePath]);
@@ -112,7 +112,7 @@ class ApiControllerTest extends TestCase
             ->patchJson('/api/admin/content/navigation', $navigation)
             ->assertOk()
             ->assertJsonPath('draft.logo', 'Draft Logo')
-            ->assertJsonPath('published.logo', 'Lux Sofa');
+            ->assertJsonPath('published.logo', 'Sofa One');
 
         $this->withToken((string) config('admin.token'))
             ->getJson('/api/admin/content/preview')

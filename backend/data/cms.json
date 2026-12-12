@@ -51,7 +51,7 @@
                 "position": 2,
                 "enabled": true,
                 "title": "Handcrafted Sofas for Modern Living",
-                "subtitle": "Lux Sofa Kathmandu",
+                "subtitle": "Sofa One Kathmandu",
                 "description": "Premium sofas, beds and wardrobes made for Nepali homes.",
                 "config": {
                     "autoplay": true,
@@ -62,7 +62,7 @@
                             "image": "/images/home/hero-1.webp",
                             "mobileImage": "",
                             "title": "Handcrafted Sofas for Modern Living",
-                            "subtitle": "Lux Sofa Kathmandu",
+                            "subtitle": "Sofa One Kathmandu",
                             "description": "Premium sofas, beds and wardrobes made for Nepali homes.",
                             "buttonText": "Explore Sofa Sets",
                             "buttonLink": "/shop?collection=sofa-sets",
@@ -144,72 +144,23 @@
                 }
             },
             {
-                "id": "home-deals",
+                "id": "home-flash-sale",
                 "type": "deals",
-                "position": 4,
                 "enabled": true,
-                "title": "Hot Deals",
+                "title": "Flash Sale",
                 "subtitle": "Limited time offers",
                 "description": "Save on handcrafted favourites while stock lasts.",
                 "config": {
-                    "mode": "manual",
-                    "productIds": [
-                        "modern-muda-corner-sofa-set",
-                        "l-sofa",
-                        "folding-sofa-bed",
-                        "affordable-debaan-sofa",
-                        "new-221-button-barfi-reign-sofa",
-                        "luxury-heavy-5-seater-sofa"
-                    ],
-                    "limit": 6,
-                    "discountPercent": 0,
-                    "showCountdown": false,
+                    "flashSale": true,
+                    "showCountdown": true,
                     "endsAt": ""
-                }
-            },
-            {
-                "id": "home-best-sellers",
-                "type": "bestsellers",
-                "position": 5,
-                "enabled": true,
-                "title": "Best Sellers",
-                "subtitle": "Our top picks",
-                "description": "The pieces customers keep coming back for.",
-                "config": {
-                    "mode": "manual",
-                    "productIds": [
-                        "luxury-u-shaped-sofa",
-                        "luxury-l-shape-sofa-set",
-                        "221-design-putali-5-seater-sofa-set",
-                        "local-corner-sofa-set",
-                        "l-sofa-creamy-design",
-                        "premium-royal-bed",
-                        "4pcs-premium-sisau-wooden-daraz",
-                        "8-seater-round-royal-dining-sets",
-                        "wooden-tv-cabinet-with-storage"
-                    ],
-                    "limit": 12
-                }
-            },
-            {
-                "id": "home-new-arrivals",
-                "type": "newarrivals",
-                "position": 6,
-                "enabled": true,
-                "title": "New Arrivals",
-                "subtitle": "Recently added",
-                "description": "Fresh designs added to the showroom floor.",
-                "config": {
-                    "mode": "auto",
-                    "productIds": [],
-                    "limit": 8,
-                    "dateRangeDays": 90
-                }
+                },
+                "position": 4
             },
             {
                 "id": "home-featured",
                 "type": "featured",
-                "position": 7,
+                "position": 5,
                 "enabled": true,
                 "title": "Featured Products",
                 "subtitle": "Editor picks",
@@ -231,13 +182,55 @@
                 }
             },
             {
+                "id": "home-category-sofa",
+                "type": "category",
+                "enabled": true,
+                "title": "Sofa",
+                "subtitle": "",
+                "description": "Comfort-first sofas built for everyday living.",
+                "config": {
+                    "mode": "auto",
+                    "category": "Sofa",
+                    "limit": 10
+                },
+                "position": 6
+            },
+            {
+                "id": "home-category-bed",
+                "type": "category",
+                "enabled": true,
+                "title": "Bed",
+                "subtitle": "",
+                "description": "Restful beds crafted from solid wood for every bedroom.",
+                "config": {
+                    "mode": "auto",
+                    "category": "Bed",
+                    "limit": 10
+                },
+                "position": 7
+            },
+            {
+                "id": "home-category-wardrobe",
+                "type": "category",
+                "enabled": true,
+                "title": "Wardrobe",
+                "subtitle": "",
+                "description": "Smart storage wardrobes that keep every room organised.",
+                "config": {
+                    "mode": "auto",
+                    "category": "Wardrobe",
+                    "limit": 10
+                },
+                "position": 8
+            },
+            {
                 "id": "home-promos",
                 "type": "promos",
-                "position": 8,
+                "position": 9,
                 "enabled": true,
                 "title": "Promotions",
                 "subtitle": "",
-                "description": "",
+                "description": "Limited-time offers on handcrafted pieces while stock lasts.",
                 "config": {
                     "items": [
                         {
@@ -270,7 +263,7 @@
             {
                 "id": "home-testimonials",
                 "type": "testimonials",
-                "position": 9,
+                "position": 10,
                 "enabled": false,
                 "title": "Customer Testimonials",
                 "subtitle": "Real reviews from real customers",
@@ -332,7 +325,7 @@
                 "position": 2,
                 "enabled": true,
                 "title": "Handcrafted Sofas for Modern Living",
-                "subtitle": "Lux Sofa Kathmandu",
+                "subtitle": "Sofa One Kathmandu",
                 "description": "Premium sofas, beds and wardrobes made for Nepali homes.",
                 "config": {
                     "autoplay": true,
@@ -343,7 +336,7 @@
                             "image": "/images/home/hero-1.webp",
                             "mobileImage": "",
                             "title": "Handcrafted Sofas for Modern Living",
-                            "subtitle": "Lux Sofa Kathmandu",
+                            "subtitle": "Sofa One Kathmandu",
                             "description": "Premium sofas, beds and wardrobes made for Nepali homes.",
                             "buttonText": "Explore Sofa Sets",
                             "buttonLink": "/shop?collection=sofa-sets",
@@ -425,72 +418,23 @@
                 }
             },
             {
-                "id": "home-deals",
+                "id": "home-flash-sale",
                 "type": "deals",
-                "position": 4,
                 "enabled": true,
-                "title": "Hot Deals",
+                "title": "Flash Sale",
                 "subtitle": "Limited time offers",
                 "description": "Save on handcrafted favourites while stock lasts.",
                 "config": {
-                    "mode": "manual",
-                    "productIds": [
-                        "modern-muda-corner-sofa-set",
-                        "l-sofa",
-                        "folding-sofa-bed",
-                        "affordable-debaan-sofa",
-                        "new-221-button-barfi-reign-sofa",
-                        "luxury-heavy-5-seater-sofa"
-                    ],
-                    "limit": 6,
-                    "discountPercent": 0,
-                    "showCountdown": false,
+                    "flashSale": true,
+                    "showCountdown": true,
                     "endsAt": ""
-                }
-            },
-            {
-                "id": "home-best-sellers",
-                "type": "bestsellers",
-                "position": 5,
-                "enabled": true,
-                "title": "Best Sellers",
-                "subtitle": "Our top picks",
-                "description": "The pieces customers keep coming back for.",
-                "config": {
-                    "mode": "manual",
-                    "productIds": [
-                        "luxury-u-shaped-sofa",
-                        "luxury-l-shape-sofa-set",
-                        "221-design-putali-5-seater-sofa-set",
-                        "local-corner-sofa-set",
-                        "l-sofa-creamy-design",
-                        "premium-royal-bed",
-                        "4pcs-premium-sisau-wooden-daraz",
-                        "8-seater-round-royal-dining-sets",
-                        "wooden-tv-cabinet-with-storage"
-                    ],
-                    "limit": 12
-                }
-            },
-            {
-                "id": "home-new-arrivals",
-                "type": "newarrivals",
-                "position": 6,
-                "enabled": true,
-                "title": "New Arrivals",
-                "subtitle": "Recently added",
-                "description": "Fresh designs added to the showroom floor.",
-                "config": {
-                    "mode": "auto",
-                    "productIds": [],
-                    "limit": 8,
-                    "dateRangeDays": 90
-                }
+                },
+                "position": 4
             },
             {
                 "id": "home-featured",
                 "type": "featured",
-                "position": 7,
+                "position": 5,
                 "enabled": true,
                 "title": "Featured Products",
                 "subtitle": "Editor picks",
@@ -512,13 +456,55 @@
                 }
             },
             {
+                "id": "home-category-sofa",
+                "type": "category",
+                "enabled": true,
+                "title": "Sofa",
+                "subtitle": "",
+                "description": "Comfort-first sofas built for everyday living.",
+                "config": {
+                    "mode": "auto",
+                    "category": "Sofa",
+                    "limit": 10
+                },
+                "position": 6
+            },
+            {
+                "id": "home-category-bed",
+                "type": "category",
+                "enabled": true,
+                "title": "Bed",
+                "subtitle": "",
+                "description": "Restful beds crafted from solid wood for every bedroom.",
+                "config": {
+                    "mode": "auto",
+                    "category": "Bed",
+                    "limit": 10
+                },
+                "position": 7
+            },
+            {
+                "id": "home-category-wardrobe",
+                "type": "category",
+                "enabled": true,
+                "title": "Wardrobe",
+                "subtitle": "",
+                "description": "Smart storage wardrobes that keep every room organised.",
+                "config": {
+                    "mode": "auto",
+                    "category": "Wardrobe",
+                    "limit": 10
+                },
+                "position": 8
+            },
+            {
                 "id": "home-promos",
                 "type": "promos",
-                "position": 8,
+                "position": 9,
                 "enabled": true,
                 "title": "Promotions",
                 "subtitle": "",
-                "description": "",
+                "description": "Limited-time offers on handcrafted pieces while stock lasts.",
                 "config": {
                     "items": [
                         {
@@ -551,7 +537,7 @@
             {
                 "id": "home-testimonials",
                 "type": "testimonials",
-                "position": 9,
+                "position": 10,
                 "enabled": false,
                 "title": "Customer Testimonials",
                 "subtitle": "Real reviews from real customers",
@@ -569,7 +555,7 @@
     "navigation": {
         "key": "navigation",
         "draft": {
-            "logo": "Lux Sofa",
+            "logo": "Sofa One",
             "sticky": false,
             "showSearch": true,
             "showWishlist": true,
@@ -714,7 +700,7 @@
             }
         },
         "published": {
-            "logo": "Lux Sofa",
+            "logo": "Sofa One",
             "sticky": false,
             "showSearch": true,
             "showWishlist": true,
@@ -935,7 +921,7 @@
                 }
             ],
             "contact": {
-                "email": "info@luxsofakathmandu.com",
+                "email": "info@sofaonekathmandu.com",
                 "phone": "+977 9851152589",
                 "address": "Kathmandu, Nepal"
             },
@@ -958,7 +944,7 @@
                 "title": "Get offers in your inbox",
                 "description": "New arrivals and seasonal offers, no spam."
             },
-            "copyright": "© 2026 Lux Sofa Kathmandu. All rights reserved.",
+            "copyright": "© 2026 Sofa One Kathmandu. All rights reserved.",
             "payments": [
                 "Cash on Delivery",
                 "Bank Transfer",
@@ -1038,7 +1024,7 @@
                 }
             ],
             "contact": {
-                "email": "info@luxsofakathmandu.com",
+                "email": "info@sofaonekathmandu.com",
                 "phone": "+977 9851152589",
                 "address": "Kathmandu, Nepal"
             },
@@ -1061,7 +1047,7 @@
                 "title": "Get offers in your inbox",
                 "description": "New arrivals and seasonal offers, no spam."
             },
-            "copyright": "© 2026 Lux Sofa Kathmandu. All rights reserved.",
+            "copyright": "© 2026 Sofa One Kathmandu. All rights reserved.",
             "payments": [
                 "Cash on Delivery",
                 "Bank Transfer",

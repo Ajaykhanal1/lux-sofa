@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Home } from "@/components/pages/Home";
 
-const title = "Lux Sofa Kathmandu — Sofas, Beds & Wardrobes";
+const title = "Sofa One Kathmandu — Sofas, Beds & Wardrobes";
 const description = "Shop handcrafted sofas, beds, wardrobes and dining furniture in Kathmandu.";
 
 export const metadata: Metadata = {

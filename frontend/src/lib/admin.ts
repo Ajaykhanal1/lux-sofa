@@ -1,12 +1,12 @@
 export type AdminSession = { id?: string; name: string; email: string; role?: string };
 
-const KEY = "luxsofa-admin";
-const TOKEN_KEY = "luxsofa-admin-token";
+const KEY = "sofaone-admin";
+const TOKEN_KEY = "sofaone-admin-token";
 const ADMIN_EMAIL = "admin@gmail.com";
 const ADMIN_PASSWORD = "admin@123";
 
 // shortcut: hardcoded admin login for the local demo, move to backend auth before deploying
-export const ADMIN_TOKEN = "luxsofa-admin-demo-token";
+export const ADMIN_TOKEN = "sofaone-admin-demo-token";
 
 export function adminSetSession(admin: AdminSession, token = ADMIN_TOKEN) {
   window.localStorage.setItem(KEY, JSON.stringify(admin));

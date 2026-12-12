@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Contact } from "@/components/pages/InfoPages";
 
-export const metadata: Metadata = { title: "Contact Us — Lux Sofa" };
+export const metadata: Metadata = { title: "Contact Us — Sofa One" };
 
 type SearchParams = Record<string, string | string[] | undefined>;
 

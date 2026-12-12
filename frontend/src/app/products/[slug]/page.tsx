@@ -6,7 +6,7 @@ type Params = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
-  return { title: `${findProduct(slug)?.title ?? "Product"} — Lux Sofa` };
+  return { title: `${findProduct(slug)?.title ?? "Product"} — Sofa One` };
 }
 
 export default async function ProductPage({ params }: Params) {

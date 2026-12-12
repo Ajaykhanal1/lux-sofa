@@ -6,7 +6,7 @@ type Params = { params: Promise<{ orderNumber: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { orderNumber } = await params;
-  return { title: `Order ${orderNumber} — Lux Sofa` };
+  return { title: `Order ${orderNumber} — Sofa One` };
 }
 
 export default async function OrderPage({ params }: Params) {

@@ -62,7 +62,7 @@ export function AdminLogin() {
     <div className="flex min-h-screen items-center justify-center bg-muted/40 px-4 py-10">
       <div className="w-full max-w-md rounded-md border border-border bg-background p-6 shadow-card sm:p-8">
         <p className="font-display text-xl font-extrabold italic tracking-tight">
-          Lux Sofa
+          Sofa One
           <span className="ml-0.5 inline-block size-2 rounded-full bg-brand align-super" />
         </p>
         <p className="mt-4 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">

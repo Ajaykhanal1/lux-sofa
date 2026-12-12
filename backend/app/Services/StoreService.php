@@ -2,8 +2,10 @@
 
 namespace App\Services;
 
+use App\Models\StoreDocument;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Schema;
 use RuntimeException;
 
 class StoreService
@@ -22,6 +24,8 @@ class StoreService
 
     private string $publicPath;
 
+    private ?bool $databaseAvailable = null;
+
     public function __construct()
     {
         $this->dataPath = (string) config('store.data_path', base_path('data'));
@@ -36,21 +40,19 @@ class StoreService
     /** @return array<string, mixed> */
     public function catalog(): array
     {
-        if (! file_exists($this->catalogPath)) {
+        $catalog = $this->readDocument('catalog');
+
+        if ($catalog === null) {
             throw new RuntimeException('Catalog missing. Restore backend/data/catalog.json before starting the store API.');
         }
 
-        return $this->readJson($this->catalogPath);
+        return $catalog;
     }
 
     /** @return array<int, array<string, mixed>> */
     public function orders(): array
     {
-        if (! file_exists($this->ordersPath)) {
-            $this->writeJson($this->ordersPath, []);
-        }
-
-        return array_values($this->readJson($this->ordersPath));
+        return array_values($this->readDocument('orders') ?? []);
     }
 
     /**
@@ -58,17 +60,13 @@ class StoreService
      */
     public function saveOrders(array $orders): void
     {
-        $this->writeJson($this->ordersPath, array_values($orders));
+        $this->writeDocument('orders', array_values($orders));
     }
 
     /** @return array<string, mixed> */
     public function store(): array
     {
-        if (! file_exists($this->storePath)) {
-            $this->writeJson($this->storePath, $this->defaultStore());
-        }
-
-        $store = $this->readJson($this->storePath);
+        $store = $this->readDocument('admin') ?? [];
         $original = $store;
         $defaults = $this->defaultStore();
         $missing = array_diff_key($defaults, $store);
@@ -92,7 +90,7 @@ class StoreService
      */
     public function saveStore(array $store): void
     {
-        $this->writeJson($this->storePath, $store);
+        $this->writeDocument('admin', $store);
         Cache::store('file')->forget($this->storefrontCacheKey());
     }
 
@@ -134,7 +132,7 @@ class StoreService
         );
         file_put_contents($this->sourcePath, $source);
 
-        $this->writeJson($this->catalogPath, [
+        $this->writeDocument('catalog', [
             'site' => $catalog['site'] ?? [],
             'shopCategories' => $categories,
             'collections' => $store['collections'] ?? [],
@@ -158,7 +156,7 @@ class StoreService
 
         $catalog = $this->catalog();
         $catalog['site'] = $store['settings'] ?? [];
-        $this->writeJson($this->catalogPath, $catalog);
+        $this->writeDocument('catalog', $catalog);
     }
 
     public function uploadsPath(): string
@@ -275,7 +273,7 @@ class StoreService
                 'values' => $values,
             ]],
             'settings' => array_merge([
-                'seoTitle' => (string) (($catalog['site']['fullName'] ?? 'Lux Sofa').' – Sofas, Beds & Wardrobes'),
+                'seoTitle' => (string) (($catalog['site']['fullName'] ?? 'Sofa One').' – Sofas, Beds & Wardrobes'),
                 'seoDescription' => 'Shop handcrafted sofas, beds, wardrobes and dining furniture in Kathmandu.',
             ], $catalog['site'] ?? []),
             'paymentQr' => [],
@@ -314,7 +312,7 @@ class StoreService
                 'image' => $hero['main'],
                 'mobileImage' => '',
                 'title' => 'Handcrafted Sofas for Modern Living',
-                'subtitle' => 'Lux Sofa Kathmandu',
+                'subtitle' => 'Sofa One Kathmandu',
                 'description' => 'Premium sofas, beds and wardrobes made for Nepali homes.',
                 'buttonText' => 'Explore Sofa Sets',
                 'buttonLink' => '/shop?collection=sofa-sets',
@@ -336,8 +334,6 @@ class StoreService
             ];
         }
 
-        $bestSellerIds = $this->productIdsWithBadge($products, 'Best Seller');
-        $hotDealIds = $this->productIdsWithBadge($products, 'Hot Deal');
         $featuredIds = array_values(array_map(
             fn (array $product): string => (string) ($product['id'] ?? ''),
             array_filter($products, fn (array $product): bool => ! empty($product['featured'])),
@@ -361,7 +357,7 @@ class StoreService
                 'position' => 2,
                 'enabled' => true,
                 'title' => 'Handcrafted Sofas for Modern Living',
-                'subtitle' => 'Lux Sofa Kathmandu',
+                'subtitle' => 'Sofa One Kathmandu',
                 'description' => 'Premium sofas, beds and wardrobes made for Nepali homes.',
                 'config' => ['autoplay' => true, 'interval' => 6000, 'transition' => 'fade', 'slides' => $slides],
             ],
@@ -382,46 +378,53 @@ class StoreService
                 ]],
             ],
             [
-                'id' => 'home-deals',
+                'id' => 'home-flash-sale',
                 'type' => 'deals',
                 'position' => 4,
                 'enabled' => true,
-                'title' => 'Hot Deals',
+                'title' => 'Flash Sale',
                 'subtitle' => 'Limited time offers',
                 'description' => 'Save on handcrafted favourites while stock lasts.',
                 'config' => [
-                    'mode' => 'manual',
-                    'productIds' => array_slice($hotDealIds, 0, 6),
-                    'limit' => 6,
-                    'discountPercent' => 0,
-                    'showCountdown' => false,
+                    'flashSale' => true,
+                    'showCountdown' => true,
                     'endsAt' => '',
                 ],
             ],
             [
-                'id' => 'home-best-sellers',
-                'type' => 'bestsellers',
-                'position' => 5,
-                'enabled' => true,
-                'title' => 'Best Sellers',
-                'subtitle' => 'Our top picks',
-                'description' => 'The pieces customers keep coming back for.',
-                'config' => ['mode' => 'manual', 'productIds' => array_slice($bestSellerIds, 0, 12), 'limit' => 12],
-            ],
-            [
-                'id' => 'home-new-arrivals',
-                'type' => 'newarrivals',
+                'id' => 'home-category-sofa',
+                'type' => 'category',
                 'position' => 6,
                 'enabled' => true,
-                'title' => 'New Arrivals',
-                'subtitle' => 'Recently added',
-                'description' => 'Fresh designs added to the showroom floor.',
-                'config' => ['mode' => 'auto', 'productIds' => [], 'limit' => 8, 'dateRangeDays' => 90],
+                'title' => 'Sofa',
+                'subtitle' => '',
+                'description' => 'Comfort-first sofas built for everyday living.',
+                'config' => ['mode' => 'auto', 'category' => 'Sofa', 'limit' => 10],
+            ],
+            [
+                'id' => 'home-category-bed',
+                'type' => 'category',
+                'position' => 7,
+                'enabled' => true,
+                'title' => 'Bed',
+                'subtitle' => '',
+                'description' => 'Restful beds crafted from solid wood for every bedroom.',
+                'config' => ['mode' => 'auto', 'category' => 'Bed', 'limit' => 10],
+            ],
+            [
+                'id' => 'home-category-wardrobe',
+                'type' => 'category',
+                'position' => 8,
+                'enabled' => true,
+                'title' => 'Wardrobe',
+                'subtitle' => '',
+                'description' => 'Smart storage wardrobes that keep every room organised.',
+                'config' => ['mode' => 'auto', 'category' => 'Wardrobe', 'limit' => 10],
             ],
             [
                 'id' => 'home-featured',
                 'type' => 'featured',
-                'position' => 7,
+                'position' => 5,
                 'enabled' => true,
                 'title' => 'Featured Products',
                 'subtitle' => 'Editor picks',
@@ -431,17 +434,17 @@ class StoreService
             [
                 'id' => 'home-promos',
                 'type' => 'promos',
-                'position' => 8,
+                'position' => 9,
                 'enabled' => true,
                 'title' => 'Promotions',
                 'subtitle' => '',
-                'description' => '',
+                'description' => 'Limited-time offers on handcrafted pieces while stock lasts.',
                 'config' => ['items' => $promos],
             ],
             [
                 'id' => 'home-testimonials',
                 'type' => 'testimonials',
-                'position' => 9,
+                'position' => 10,
                 'enabled' => false,
                 'title' => 'Customer Testimonials',
                 'subtitle' => 'Real reviews from real customers',
@@ -467,7 +470,7 @@ class StoreService
     private function defaultNavigation(array $site): array
     {
         return [
-            'logo' => (string) ($site['name'] ?? 'Lux Sofa'),
+            'logo' => (string) ($site['name'] ?? 'Sofa One'),
             'sticky' => false,
             'showSearch' => true,
             'showWishlist' => true,
@@ -562,7 +565,7 @@ class StoreService
                 'title' => 'Get offers in your inbox',
                 'description' => 'New arrivals and seasonal offers, no spam.',
             ],
-            'copyright' => '© '.date('Y').' '.((string) ($site['fullName'] ?? 'Lux Sofa Kathmandu')).'. All rights reserved.',
+            'copyright' => '© '.date('Y').' '.((string) ($site['fullName'] ?? 'Sofa One Kathmandu')).'. All rights reserved.',
             'payments' => ['Cash on Delivery', 'Bank Transfer', 'eSewa', 'Khalti'],
         ];
     }
@@ -596,6 +599,75 @@ class StoreService
         $decoded = json_decode($contents, true);
 
         return is_array($decoded) ? $decoded : [];
+    }
+
+    /**
+     * Read a store document from the database, seeding it from the JSON file on first use.
+     *
+     * @return array<mixed>|null
+     */
+    private function readDocument(string $key): ?array
+    {
+        if ($this->usingDatabase()) {
+            $document = StoreDocument::query()->where('key', $key)->first();
+
+            if ($document !== null) {
+                return $document->data;
+            }
+        }
+
+        $path = $this->documentPath($key);
+
+        if (! file_exists($path)) {
+            return null;
+        }
+
+        $data = $this->readJson($path);
+
+        if ($this->usingDatabase()) {
+            $this->writeDocument($key, $data);
+        }
+
+        return $data;
+    }
+
+    /**
+     * @param  array<mixed>  $data
+     */
+    private function writeDocument(string $key, array $data): void
+    {
+        if ($this->usingDatabase()) {
+            StoreDocument::updateOrCreate(['key' => $key], ['data' => $data]);
+
+            return;
+        }
+
+        $this->writeJson($this->documentPath($key), $data);
+    }
+
+    private function documentPath(string $key): string
+    {
+        return match ($key) {
+            'admin' => $this->storePath,
+            'catalog' => $this->catalogPath,
+            'orders' => $this->ordersPath,
+            default => throw new RuntimeException("Unknown store document [{$key}]."),
+        };
+    }
+
+    private function usingDatabase(): bool
+    {
+        if ($this->databaseAvailable !== null) {
+            return $this->databaseAvailable;
+        }
+
+        try {
+            $this->databaseAvailable = Schema::hasTable('store_documents');
+        } catch (\Throwable) {
+            $this->databaseAvailable = false;
+        }
+
+        return $this->databaseAvailable;
     }
 
     /**

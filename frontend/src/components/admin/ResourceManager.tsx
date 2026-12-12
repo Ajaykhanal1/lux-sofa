@@ -224,7 +224,7 @@ export function ResourceManager({
 
       {error && (
         <p className="rounded-sm border border-sale/30 bg-sale/5 p-3 text-xs text-sale">
-          {error}. Start the backend API (`npm run dev -w backend`) to manage this data.
+          {error}. Start the backend API (`npm run dev:all`) to manage this data.
         </p>
       )}
 

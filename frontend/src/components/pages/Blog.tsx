@@ -44,13 +44,13 @@ export function BlogIndex() {
     <StorePage>
       <main className="mx-auto max-w-[1280px] px-4 py-10 lg:px-6">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-brand">
-          Lux Sofa journal
+          Sofa One journal
         </p>
         <h1 className="mt-2 font-display text-3xl font-bold">
           Stories for a more comfortable home
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-          Furniture care, room ideas, and inspiration from the Lux Sofa team.
+          Furniture care, room ideas, and inspiration from the Sofa One team.
         </p>
 
         {loading ? (
@@ -99,7 +99,7 @@ export function BlogIndex() {
           <div className="mt-8 rounded-md border border-dashed border-border py-16 text-center">
             <p className="text-sm font-semibold">No articles published yet</p>
             <p className="mt-1 text-xs text-muted-foreground">
-              Please check back soon for stories and ideas from Lux Sofa.
+              Please check back soon for stories and ideas from Sofa One.
             </p>
           </div>
         )}
@@ -166,7 +166,7 @@ export function BlogArticle({ slug }: { slug: string }) {
         ) : (
           <article className="mt-5">
             <p className="text-[11px] font-semibold uppercase tracking-widest text-brand">
-              Lux Sofa journal
+              Sofa One journal
             </p>
             <h1 className="mt-2 font-display text-3xl font-bold sm:text-4xl">{post.title}</h1>
             <p className="mt-3 text-xs text-muted-foreground">

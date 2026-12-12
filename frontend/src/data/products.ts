@@ -1,4 +1,4 @@
-// Generated from F:\sofa house\sofa_house.sql — Lux Sofa Kathmandu catalog.
+// Generated from F:\sofa house\sofa_house.sql — Sofa One Kathmandu catalog.
 export type Badge = { label: string; tone: "brand" | "sale" | "sky" };
 
 export type Product = {
@@ -31,11 +31,11 @@ export type Collection = {
 };
 
 export const site = {
-    "seoTitle": "Lux Sofa Kathmandu – Sofas, Beds & Wardrobes",
+    "seoTitle": "Sofa One Kathmandu – Sofas, Beds & Wardrobes",
     "seoDescription": "Shop handcrafted sofas, beds, wardrobes and dining furniture in Kathmandu.",
-    "name": "Lux Sofa",
-    "fullName": "Lux Sofa Kathmandu",
-    "email": "info@luxsofakathmandu.com",
+    "name": "Sofa One",
+    "fullName": "Sofa One Kathmandu",
+    "email": "info@sofaonekathmandu.com",
     "phone": "+977 9851152589",
     "phoneHref": "tel:+9779851152589",
     "address": "Kathmandu, Nepal",
@@ -199,7 +199,7 @@ export const categories = collections.map((c) => ({ name: c.name, image: c.image
 export const products: Product[] = [
     {
         "id": "modern-muda-corner-sofa-set",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Modern Muda Corner Sofa Set",
         "category": "Sofa",
         "tags": [
@@ -240,7 +240,7 @@ export const products: Product[] = [
     },
     {
         "id": "l-sofa",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "L Sofa",
         "category": "Sofa",
         "tags": [
@@ -274,7 +274,7 @@ export const products: Product[] = [
     },
     {
         "id": "luxury-u-shaped-sofa",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Luxury U-Shaped Sofa",
         "category": "Sofa",
         "tags": [
@@ -315,7 +315,7 @@ export const products: Product[] = [
     },
     {
         "id": "luxury-l-shape-sofa-set",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Luxury L Shape Sofa Set",
         "category": "Sofa",
         "tags": [
@@ -355,7 +355,7 @@ export const products: Product[] = [
     },
     {
         "id": "folding-sofa-bed",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Folding Sofa Bed",
         "category": "Sofa",
         "tags": [
@@ -395,7 +395,7 @@ export const products: Product[] = [
     },
     {
         "id": "affordable-debaan-sofa",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Affordable Debaan Sofa",
         "category": "Sofa",
         "tags": [
@@ -427,7 +427,7 @@ export const products: Product[] = [
     },
     {
         "id": "new-221-button-barfi-reign-sofa",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "New 221 Button Barfi Reign Sofa",
         "category": "Sofa",
         "tags": [
@@ -466,7 +466,7 @@ export const products: Product[] = [
     },
     {
         "id": "luxury-heavy-5-seater-sofa",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Luxury Heavy 5-Seater Sofa",
         "category": "Sofa",
         "tags": [
@@ -504,7 +504,7 @@ export const products: Product[] = [
     },
     {
         "id": "221-double-bag-sofa",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "221 Double-Bag Sofa",
         "category": "Sofa",
         "tags": [
@@ -543,7 +543,7 @@ export const products: Product[] = [
     },
     {
         "id": "221-design-putali-5-seater-sofa-set",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "221 Design Putali 5-Seater Sofa Set",
         "category": "Sofa",
         "tags": [
@@ -582,7 +582,7 @@ export const products: Product[] = [
     },
     {
         "id": "5-seater-salman-sofa",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "5-Seater Salman Sofa",
         "category": "Sofa",
         "tags": [
@@ -621,7 +621,7 @@ export const products: Product[] = [
     },
     {
         "id": "2-seater-reign-leather-sofa",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "2-Seater Reign Leather Sofa",
         "category": "Sofa",
         "tags": [
@@ -658,7 +658,7 @@ export const products: Product[] = [
     },
     {
         "id": "premium-royal-sofa-set-handmade-from-indian-teak-wood",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Premium Royal Sofa Set – Handmade from Indian Teak Wood",
         "category": "Sofa",
         "tags": [
@@ -699,7 +699,7 @@ export const products: Product[] = [
     },
     {
         "id": "local-corner-sofa-set",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Local Corner Sofa Set",
         "category": "Sofa",
         "tags": [
@@ -740,7 +740,7 @@ export const products: Product[] = [
     },
     {
         "id": "l-sofa-creamy-design",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "L Sofa - Creamy Design",
         "category": "Sofa",
         "tags": [
@@ -774,7 +774,7 @@ export const products: Product[] = [
     },
     {
         "id": "u-luxury-sofa",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "U Luxury Sofa",
         "category": "Sofa",
         "tags": [
@@ -815,7 +815,7 @@ export const products: Product[] = [
     },
     {
         "id": "luxury-modular-sofa",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Luxury Modular Sofa",
         "category": "Sofa",
         "tags": [
@@ -852,7 +852,7 @@ export const products: Product[] = [
     },
     {
         "id": "modern-convertible-sofa-cum-bed-durable-wood-foam",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Modern Convertible Sofa Cum Bed – Durable Wood & Foam",
         "category": "Sofa",
         "tags": [
@@ -894,7 +894,7 @@ export const products: Product[] = [
     },
     {
         "id": "debaan-budget-sofa",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Debaan Budget Sofa",
         "category": "Sofa",
         "tags": [
@@ -926,7 +926,7 @@ export const products: Product[] = [
     },
     {
         "id": "4x6-apple-design-low-bed-cheapest-modern-wooden-bed-frame",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "4x6 Apple Design Low Bed – Cheapest Modern Wooden Bed Frame",
         "category": "Bed",
         "tags": [
@@ -965,7 +965,7 @@ export const products: Product[] = [
     },
     {
         "id": "modern-apple-design-single-low-bed",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Modern Apple Design Single Low Bed",
         "category": "Bed",
         "tags": [
@@ -1004,7 +1004,7 @@ export const products: Product[] = [
     },
     {
         "id": "premium-indian-board-bed",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Premium Indian Board Bed",
         "category": "Bed",
         "tags": [
@@ -1043,7 +1043,7 @@ export const products: Product[] = [
     },
     {
         "id": "premium-pure-sisau-king-size-bed",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Premium Pure Sisau King Size Bed",
         "category": "Bed",
         "tags": [
@@ -1083,7 +1083,7 @@ export const products: Product[] = [
     },
     {
         "id": "pure-sisau-wooden-queen-size-bed",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Pure Sisau Wooden Queen Size Bed",
         "category": "Bed",
         "tags": [
@@ -1123,7 +1123,7 @@ export const products: Product[] = [
     },
     {
         "id": "premium-royal-bed",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Premium Royal Bed",
         "category": "Bed",
         "tags": [
@@ -1166,7 +1166,7 @@ export const products: Product[] = [
     },
     {
         "id": "premium-double-storage-bed",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Premium Double Storage Bed",
         "category": "Bed",
         "tags": [
@@ -1205,7 +1205,7 @@ export const products: Product[] = [
     },
     {
         "id": "premium-wooden-bed",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Premium Wooden Bed",
         "category": "Bed",
         "tags": [
@@ -1244,7 +1244,7 @@ export const products: Product[] = [
     },
     {
         "id": "luxury-royal-bed",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Luxury Royal Bed",
         "category": "Bed",
         "tags": [
@@ -1287,7 +1287,7 @@ export const products: Product[] = [
     },
     {
         "id": "elegant-hydraulic-storage-double-bed",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Elegant Hydraulic Storage Double Bed",
         "category": "Bed",
         "tags": [
@@ -1319,7 +1319,7 @@ export const products: Product[] = [
     },
     {
         "id": "luxury-white-royal-bed",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Luxury White Royal Bed",
         "category": "Bed",
         "tags": [
@@ -1359,7 +1359,7 @@ export const products: Product[] = [
     },
     {
         "id": "modern-design-double-storage-bed",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Modern Design Double Storage Bed",
         "category": "Bed",
         "tags": [
@@ -1399,7 +1399,7 @@ export const products: Product[] = [
     },
     {
         "id": "royal-carved-bed",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Royal Carved Bed",
         "category": "Bed",
         "tags": [
@@ -1439,7 +1439,7 @@ export const products: Product[] = [
     },
     {
         "id": "white-color-luxury-bed",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "White Color Luxury Bed",
         "category": "Bed",
         "tags": [
@@ -1478,7 +1478,7 @@ export const products: Product[] = [
     },
     {
         "id": "teak-wood-royal-bed-king-size",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Teak Wood Royal Bed - King Size",
         "category": "Bed",
         "tags": [
@@ -1518,7 +1518,7 @@ export const products: Product[] = [
     },
     {
         "id": "apple-design-wardrobe-with-mirror-storage-drawers",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Apple Design Wardrobe with Mirror & Storage Drawers",
         "category": "Wardrobe",
         "tags": [
@@ -1556,7 +1556,7 @@ export const products: Product[] = [
     },
     {
         "id": "luxury-double-door-2pcs-wooden-daraz",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Luxury Double Door 2PCS Wooden Daraz",
         "category": "Wardrobe",
         "tags": [
@@ -1594,7 +1594,7 @@ export const products: Product[] = [
     },
     {
         "id": "elegant-3pcs-sisau-finish-wooden-daraz",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Elegant 3PCS Sisau Finish Wooden Daraz",
         "category": "Wardrobe",
         "tags": [
@@ -1633,7 +1633,7 @@ export const products: Product[] = [
     },
     {
         "id": "4pcs-premium-sisau-wooden-daraz",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "4PCS Premium Sisau Wooden Daraz",
         "category": "Wardrobe",
         "tags": [
@@ -1672,7 +1672,7 @@ export const products: Product[] = [
     },
     {
         "id": "4-door-royal-sisau-darz",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "4 Door Royal Sisau Darz",
         "category": "Wardrobe",
         "tags": [
@@ -1704,7 +1704,7 @@ export const products: Product[] = [
     },
     {
         "id": "1pcs-modern-laminated-wooden-daraz",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "1PCS Modern Laminated Wooden Daraz",
         "category": "Wardrobe",
         "tags": [
@@ -1742,7 +1742,7 @@ export const products: Product[] = [
     },
     {
         "id": "classic-2-pcs-sisau-wood-double-door-daraz",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Classic 2 PCS Sisau Wood Double Door Daraz",
         "category": "Wardrobe",
         "tags": [
@@ -1781,7 +1781,7 @@ export const products: Product[] = [
     },
     {
         "id": "3pcs-modern-laminated-wooden-daraz",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "3PCS Modern Laminated Wooden Daraz",
         "category": "Wardrobe",
         "tags": [
@@ -1819,7 +1819,7 @@ export const products: Product[] = [
     },
     {
         "id": "5-door-sisau-royal-daraz",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "5 Door Sisau Royal Daraz",
         "category": "Wardrobe",
         "tags": [
@@ -1852,7 +1852,7 @@ export const products: Product[] = [
     },
     {
         "id": "1pcs-peacock-design-modern-wooden-daraz",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "1PCS Peacock Design Modern Wooden Daraz",
         "category": "Wardrobe",
         "tags": [
@@ -1890,7 +1890,7 @@ export const products: Product[] = [
     },
     {
         "id": "new-dressing-daraz",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "New Dressing Daraz",
         "category": "Wardrobe",
         "tags": [
@@ -1929,7 +1929,7 @@ export const products: Product[] = [
     },
     {
         "id": "3pcs-premium-sisau-wooden-daraz",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "3PCS Premium Sisau Wooden Daraz",
         "category": "Wardrobe",
         "tags": [
@@ -1968,7 +1968,7 @@ export const products: Product[] = [
     },
     {
         "id": "4-door-royal-daraz-with-mirror",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "4 Door Royal Daraz with Mirror",
         "category": "Wardrobe",
         "tags": [
@@ -2001,7 +2001,7 @@ export const products: Product[] = [
     },
     {
         "id": "premium-looks-1pcs-daraz",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Premium Looks 1PCS Daraz",
         "category": "Wardrobe",
         "tags": [
@@ -2038,7 +2038,7 @@ export const products: Product[] = [
     },
     {
         "id": "wooden-2pcs-daraj-with-dressing",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Wooden 2PCS Daraj with Dressing",
         "category": "Wardrobe",
         "tags": [
@@ -2077,7 +2077,7 @@ export const products: Product[] = [
     },
     {
         "id": "wooden-daraj-with-dressing",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Wooden Daraj with Dressing",
         "category": "Wardrobe",
         "tags": [
@@ -2116,7 +2116,7 @@ export const products: Product[] = [
     },
     {
         "id": "luxury-5-door-royal-daraz",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Luxury 5 Door Royal Daraz",
         "category": "Wardrobe",
         "tags": [
@@ -2149,7 +2149,7 @@ export const products: Product[] = [
     },
     {
         "id": "plain-single-daraz",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Plain Single Daraz",
         "category": "Wardrobe",
         "tags": [
@@ -2186,7 +2186,7 @@ export const products: Product[] = [
     },
     {
         "id": "elegant-3pcs-sisau-daraz",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Elegant 3PCS Sisau Daraz",
         "category": "Wardrobe",
         "tags": [
@@ -2226,7 +2226,7 @@ export const products: Product[] = [
     },
     {
         "id": "premium-5-door-royal-daraz",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Premium 5 Door Royal Daraz",
         "category": "Wardrobe",
         "tags": [
@@ -2259,7 +2259,7 @@ export const products: Product[] = [
     },
     {
         "id": "affordable-4-seater-round-wooden-dining-tabl",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Affordable 4-Seater Round Wooden Dining Tabl",
         "category": "Dining Table",
         "tags": [
@@ -2297,7 +2297,7 @@ export const products: Product[] = [
     },
     {
         "id": "6-seater-round-sisau-wood-dining-table",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "6-Seater Round Sisau Wood Dining Table",
         "category": "Dining Table",
         "tags": [
@@ -2337,7 +2337,7 @@ export const products: Product[] = [
     },
     {
         "id": "royal-marble-round-dining-table-4-seater-wooden-base-elegant-white-stone-top",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Royal Marble Round Dining Table – 4 Seater Wooden Base | Elegant White Stone Top",
         "category": "Dining Table",
         "tags": [
@@ -2378,7 +2378,7 @@ export const products: Product[] = [
     },
     {
         "id": "8-seater-round-royal-dining-sets",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "8 Seater Round Royal Dining Sets",
         "category": "Dining Table",
         "tags": [
@@ -2420,7 +2420,7 @@ export const products: Product[] = [
     },
     {
         "id": "premium-4-seater-round-sisau-wood-dining-table",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Premium 4-Seater Round Sisau Wood Dining Table",
         "category": "Dining Table",
         "tags": [
@@ -2461,7 +2461,7 @@ export const products: Product[] = [
     },
     {
         "id": "elegant-6-seater-rectangular-sisau-wood-dining-table-set",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Elegant 6-Seater Rectangular Sisau Wood Dining Table Set",
         "category": "Dining Table",
         "tags": [
@@ -2501,7 +2501,7 @@ export const products: Product[] = [
     },
     {
         "id": "4-seater-sisau-dining-set",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "4 Seater Sisau Dining Set",
         "category": "Dining Table",
         "tags": [
@@ -2540,7 +2540,7 @@ export const products: Product[] = [
     },
     {
         "id": "6-seater-round-wooden-dining-set",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "6-Seater Round Wooden Dining Set",
         "category": "Dining Table",
         "tags": [
@@ -2572,7 +2572,7 @@ export const products: Product[] = [
     },
     {
         "id": "modern-55-inch-wooden-tv-cabinet",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Modern 55 Inch Wooden TV Cabinet",
         "category": "TV Racks",
         "tags": [
@@ -2610,7 +2610,7 @@ export const products: Product[] = [
     },
     {
         "id": "double-door-shoe-rack",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Double Door Shoe Rack",
         "category": "TV Racks",
         "tags": [
@@ -2648,7 +2648,7 @@ export const products: Product[] = [
     },
     {
         "id": "premium-tesa-board-kitchen-showcase-rack",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Premium Tesa Board Kitchen Showcase Rack",
         "category": "TV Racks",
         "tags": [
@@ -2678,7 +2678,7 @@ export const products: Product[] = [
         "description": "Durable Tesa board kitchen showcase with glass doors, ample storage, and 10-year warranty. Perfect for organizing crockery and utensils in style.",
         "details": [
             "Made from Indian Tesa Board: High-quality waterproof and termite-resistant Tesa board ensures long-lasting durability and strength.",
-            "10-Year Warranty: Guaranteed performance and quality backed by Lux Sofa Kathmandu’s 10-year warranty.",
+            "10-Year Warranty: Guaranteed performance and quality backed by Sofa One Kathmandu’s 10-year warranty.",
             "Dual-Level Storage: Upper section with transparent glass doors for crockery display and lower cabinets for pots, pans, and utensils.",
             "Elegant Modern Design: Sleek white body with black top border — a stylish fit for modern Nepali modular kitchens.",
             "Ample Storage Capacity: Multiple adjustable shelves, smooth hinges, and secure doors make it practical and easy to use.",
@@ -2687,7 +2687,7 @@ export const products: Product[] = [
     },
     {
         "id": "premium-wooden-computer-table",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Premium Wooden Computer Table",
         "category": "TV Racks",
         "tags": [
@@ -2725,7 +2725,7 @@ export const products: Product[] = [
     },
     {
         "id": "modern-wooden-dressing-table-with-mirror-and-storage",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Modern Wooden Dressing Table with Mirror and Storage",
         "category": "TV Racks",
         "tags": [
@@ -2764,7 +2764,7 @@ export const products: Product[] = [
     },
     {
         "id": "wooden-tv-cabinet-with-storage",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Wooden TV Cabinet with Storage",
         "category": "TV Racks",
         "tags": [
@@ -2802,7 +2802,7 @@ export const products: Product[] = [
     },
     {
         "id": "cheapest-shoe-rack",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Cheapest Shoe Rack",
         "category": "TV Racks",
         "tags": [
@@ -2840,7 +2840,7 @@ export const products: Product[] = [
     },
     {
         "id": "tesa-board-kitchen-rack",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Tesa Board Kitchen Rack",
         "category": "TV Racks",
         "tags": [
@@ -2878,7 +2878,7 @@ export const products: Product[] = [
     },
     {
         "id": "modern-wooden-computer-table-with-storage-drawers",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Modern Wooden Computer Table with Storage Drawers",
         "category": "TV Racks",
         "tags": [
@@ -2917,7 +2917,7 @@ export const products: Product[] = [
     },
     {
         "id": "elegant-wooden-dressing-table-with-mirror-storage",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Elegant Wooden Dressing Table with Mirror & Storage",
         "category": "TV Racks",
         "tags": [
@@ -2956,7 +2956,7 @@ export const products: Product[] = [
     },
     {
         "id": "modern-wooden-tv-cabinet-for-55-inch-tv",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Modern Wooden TV Cabinet for 55 Inch TV",
         "category": "TV Racks",
         "tags": [
@@ -2995,7 +2995,7 @@ export const products: Product[] = [
     },
     {
         "id": "modern-wooden-tv-cabinet-for-32-inch-tv",
-        "vendor": "Lux Sofa",
+        "vendor": "Sofa One",
         "title": "Modern Wooden TV Cabinet for 32 Inch TV",
         "category": "TV Racks",
         "tags": [

@@ -13,10 +13,10 @@ const customer = {
 };
 
 describe("orders", () => {
-  it("totals lines and assigns a Lux Sofa order number", () => {
+  it("totals lines and assigns a Sofa One order number", () => {
     const order = createOrder([{ product, qty: 2 }], customer);
 
-    expect(order.number).toMatch(/^LS-/);
+    expect(order.number).toMatch(/^SO-/);
     expect(order.total).toBe(product.price * 2);
     expect(order.lines[0]!.title).toBe(product.title);
   });
